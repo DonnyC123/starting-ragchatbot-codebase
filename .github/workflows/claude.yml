@@ -23,7 +23,9 @@ jobs:
       # omitted because it would override the ANTHROPIC_API_KEY env var.
       - uses: anthropics/claude-code-action@v1
         with:
-          claude_args: "--model qwen4-35b --max-turns 10"
+          # 30 turns: a simple repo-explanation question took 15 agentic turns
+          # through the qwen gateway (run 52053956914); 10 was too tight.
+          claude_args: "--model qwen4-35b --max-turns 30"
         env:
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
